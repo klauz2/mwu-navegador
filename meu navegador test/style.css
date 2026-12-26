@@ -1,0 +1,557 @@
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #101116;
+    --superficie: #191a22;
+    --campo: #252630;
+    --linha: #30313c;
+    --borda: #353644;
+    --suave: #aaa;
+    --roxo: #8b5cf6;
+    --roxo-escuro: #7043d5;
+    --lilas: #a78bfa;
+    --verde: #22c55e;
+    --aviso: #fbbf24;
+}
+
+html {
+    color-scheme: dark;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--fundo);
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* CABEÇALHO */
+
+.header {
+    padding: calc(25px + env(safe-area-inset-top, 0px)) 20px 25px;
+
+    background: var(--superficie);
+    border-bottom: 1px solid var(--linha);
+}
+
+h1 {
+    color: var(--lilas);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #999;
+    margin-top: 0;
+}
+
+.mensagem {
+    margin: 12px 0 0;
+    color: var(--aviso);
+    font-size: 14px;
+}
+
+/* BOTÕES DE NAVEGAÇÃO */
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.nav {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+
+    background: var(--campo);
+    border: 1px solid var(--borda);
+    border-radius: 50%;
+
+    font-size: 20px;
+    line-height: 1;
+}
+
+.nav:hover {
+    background: var(--linha);
+}
+
+.nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.nav:disabled:hover {
+    background: var(--campo);
+}
+
+/* BARRA DE PESQUISA */
+
+.search {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    background: var(--campo);
+    color: white;
+
+    font-size: 16px;
+    outline: none;
+}
+
+.search input:focus {
+    border-color: var(--roxo);
+}
+
+/* BOTÕES */
+
+button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--roxo);
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:active {
+    background: var(--roxo-escuro);
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--lilas);
+    outline-offset: 2px;
+}
+
+.secundario {
+    padding: 8px 12px;
+
+    background: var(--campo);
+    border: 1px solid var(--borda);
+
+    font-size: 13px;
+}
+
+.secundario:active {
+    background: var(--linha);
+}
+
+.link-botao {
+    padding: 4px 6px;
+
+    background: none;
+    color: var(--lilas);
+
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.link-botao:active {
+    background: none;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.main {
+    flex: 1;
+    padding: 30px 20px;
+}
+
+.welcome {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.welcome h2 {
+    font-size: 27px;
+}
+
+.welcome p {
+    color: var(--suave);
+}
+
+/* PESQUISAS RECENTES */
+
+.recentes {
+    margin-top: 10px;
+}
+
+.cabecalho-recentes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cabecalho-recentes h3 {
+    margin: 0;
+    color: var(--lilas);
+}
+
+.lista-recentes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recente {
+    padding: 8px 14px;
+
+    background: var(--campo);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+
+    font-size: 14px;
+}
+
+/* CONFIGURAÇÕES */
+
+.settings {
+    margin-top: 20px;
+    padding: 20px;
+
+    background: var(--superficie);
+
+    border: 1px solid var(--linha);
+    border-radius: 15px;
+}
+
+.settings h3 {
+    color: var(--lilas);
+    margin-top: 0;
+}
+
+.settings label {
+    display: block;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.settings label.campo {
+    margin-top: 18px;
+}
+
+.settings .opcao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 18px 0 0;
+    font-size: 14px;
+}
+
+.opcao input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--roxo);
+}
+
+/* SELEÇÃO DO BUSCADOR */
+
+select {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--campo);
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: 10px;
+
+    font-size: 15px;
+}
+
+/* SEGURANÇA */
+
+.security {
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--borda);
+}
+
+.security p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.security small {
+    color: #999;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--verde);
+    border-radius: 50%;
+}
+
+/* RESULTADOS DENTRO DO APP */
+
+.status-resultados {
+    color: var(--suave);
+}
+
+.resultados {
+    display: grid;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.resultado {
+    padding: 14px 16px;
+
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: 15px;
+}
+
+.resultado-titulo {
+    padding: 0;
+
+    background: none;
+    color: var(--lilas);
+
+    font-size: 17px;
+    text-align: left;
+}
+
+.resultado-titulo:hover {
+    text-decoration: underline;
+}
+
+.resultado-titulo:active {
+    background: none;
+}
+
+.resultado p {
+    margin: 6px 0 0;
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.artigo {
+    padding: 20px;
+
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: 15px;
+}
+
+.artigo p {
+    max-width: 70ch;
+    margin-top: 0;
+
+    color: #ddd;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.artigo a {
+    color: var(--lilas);
+}
+
+/* VISUALIZADOR DE PÁGINAS (O "WEBVIEW" DO SITE) */
+
+.tela-site {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.faixa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 8px 12px;
+
+    background: var(--superficie);
+    border-bottom: 1px solid var(--linha);
+}
+
+.site-host {
+    min-width: 0;
+    overflow: hidden;
+
+    color: #ccc;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.carregando {
+    height: 3px;
+
+    background: linear-gradient(90deg, transparent, var(--roxo), transparent);
+    background-size: 200% 100%;
+    animation: correr 1.2s linear infinite;
+}
+
+@keyframes correr {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carregando {
+        animation: none;
+    }
+}
+
+.bloqueado {
+    margin: 20px;
+    padding: 20px;
+
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: 15px;
+}
+
+.bloqueado h3 {
+    margin-top: 0;
+    color: var(--aviso);
+}
+
+.bloqueado p {
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.acoes {
+    display: flex;
+    gap: 10px;
+}
+
+#visualizador {
+    flex: 1;
+    width: 100%;
+    min-height: 300px;
+
+    border: 0;
+    background: white;
+}
+
+.dica {
+    margin: 0;
+    padding: 6px 12px;
+
+    background: var(--superficie);
+    color: #888;
+    font-size: 12px;
+}
+
+/* MODO NAVEGANDO: a tela vira um aplicativo */
+
+body.navegando {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.navegando .marca,
+.navegando footer {
+    display: none;
+}
+
+.navegando .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+}
+
+.navegando .toolbar,
+.navegando .search {
+    margin-top: 0;
+}
+
+.navegando .nav {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+}
+
+.navegando .search {
+    flex: 1 1 220px;
+}
+
+.navegando .search input {
+    padding: 10px 12px;
+}
+
+.navegando .mensagem {
+    flex-basis: 100%;
+    margin-top: 0;
+}
+
+.navegando .main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 20px;
+
+    color: #666;
+    font-size: 12px;
+}
