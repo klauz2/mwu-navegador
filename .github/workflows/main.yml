@@ -7,9 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extrair o zip (se o projeto foi enviado compactado)
+      - name: Localizar o projeto
         run: |
-          if [ ! -f settings.gradle ]; then unzip -o -q dark-browser-android.zip; fi
+          if [ -z "$(find . -name settings.gradle)" ]; then
+            ZIP=$(find . -name '*.zip' -not -path './.git/*' | head -n 1)
+            if [ -n "$ZIP" ]; then unzip -o -q "$ZIP" -d extraido; fi
+          fi
+          ARQ=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$ARQ" ]; then
+            echo "::error::Projeto nao encontrado. Envie o dark-browser-android.zip para o repositorio."
+            ls -laR . -I .git
+            exit 1
+          fi
+          echo "PASTA=$(dirname "$ARQ")" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,8 +27,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug --no-daemon
+      - name: Compilar
+        run: gradle -p "$PASTA" assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: DarkBrowser-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/outputs/apk/debug/*.apk'
+          if-no-files-found: error
