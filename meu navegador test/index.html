@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#101116">
+    <meta name="color-scheme" content="dark">
+
+    <title>Dark Browser</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== CABEÇALHO: título, botões de navegação e barra de pesquisa ===== -->
+    <header class="header">
+
+        <div class="marca">
+            <h1>Dark Browser</h1>
+            <p class="subtitle">Seu navegador, suas regras.</p>
+        </div>
+
+        <nav class="toolbar" aria-label="Navegação">
+
+            <button id="btnVoltar" class="nav" type="button"
+                    title="Voltar" aria-label="Voltar">←</button>
+
+            <button id="btnAvancar" class="nav" type="button"
+                    title="Avançar" aria-label="Avançar">→</button>
+
+            <button id="btnRecarregar" class="nav" type="button"
+                    title="Recarregar" aria-label="Recarregar">↻</button>
+
+            <button id="btnInicio" class="nav" type="button"
+                    title="Página inicial" aria-label="Página inicial">⌂</button>
+
+        </nav>
+
+        <form class="search" id="formBusca" role="search" autocomplete="off">
+
+            <input
+                type="text"
+                id="endereco"
+                name="q"
+                placeholder="Pesquisar ou digitar endereço..."
+                aria-label="Pesquisar ou digitar endereço"
+                enterkeyhint="go"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+            >
+
+            <button id="btnPesquisar" type="submit">Ir</button>
+
+        </form>
+
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    </header>
+
+    <main class="main">
+
+        <!-- ===== TELA 1: início ===== -->
+        <section id="telaInicial" class="tela">
+
+            <div class="welcome">
+                <h2>Bem-vindo!</h2>
+                <p>O que vamos descobrir hoje?</p>
+            </div>
+
+            <section class="recentes" id="blocoRecentes" hidden>
+
+                <div class="cabecalho-recentes">
+                    <h3>Pesquisas recentes</h3>
+                    <button id="btnLimpar" class="link-botao" type="button">Limpar</button>
+                </div>
+
+                <ul id="listaRecentes" class="lista-recentes"></ul>
+
+            </section>
+
+            <section class="settings">
+
+                <h3>Configurações</h3>
+
+                <label for="motor">
+                    Mecanismo de pesquisa
+                </label>
+
+                <select id="motor">
+
+                    <option value="google">Google</option>
+                    <option value="bing">Microsoft Bing</option>
+                    <option value="duck">DuckDuckGo</option>
+                    <option value="yahoo">Yahoo</option>
+                    <option value="wikipedia">Wikipedia (resultados dentro do app)</option>
+
+                </select>
+
+                <label class="campo" for="modoAbrir">
+                    Ao abrir sites e pesquisas
+                </label>
+
+                <select id="modoAbrir">
+
+                    <option value="mesma">Na mesma aba (recomendado)</option>
+                    <option value="nova">Em uma nova aba</option>
+                    <option value="app">Dentro do app (só alguns sites permitem)</option>
+
+                </select>
+
+                <label class="opcao" for="chkHistorico">
+                    <input type="checkbox" id="chkHistorico" checked>
+                    Lembrar pesquisas recentes neste aparelho
+                </label>
+
+                <div class="security">
+
+                    <h3>Segurança</h3>
+
+                    <p>
+                        <span class="status"></span>
+                        Verificação básica de endereços ativada
+                    </p>
+
+                    <small>
+                        Endereços inválidos e protocolos não permitidos
+                        serão recusados. Páginas exibidas dentro do app
+                        ficam isoladas (sandbox).
+                    </small>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ===== TELA 2: resultados e artigos exibidos dentro do app ===== -->
+        <section id="telaResultados" class="tela" hidden>
+
+            <h2 id="tituloResultados"></h2>
+
+            <p id="statusResultados" class="status-resultados" aria-live="polite"></p>
+
+            <ul id="listaResultados" class="resultados"></ul>
+
+            <article id="artigo" class="artigo" hidden>
+
+                <p id="artigoTexto"></p>
+
+                <a id="artigoLink" href="#" target="_blank"
+                   rel="noopener noreferrer">Ler o artigo completo (abre fora do app)</a>
+
+            </article>
+
+        </section>
+
+        <!-- ===== TELA 3: visualizador de páginas (o "WebView" do site) ===== -->
+        <section id="telaSite" class="tela tela-site" hidden>
+
+            <div class="faixa">
+                <span id="siteHost" class="site-host"></span>
+                <button id="btnAbrirFora" class="secundario" type="button">
+                    Abrir fora do app
+                </button>
+            </div>
+
+            <div id="carregando" class="carregando" hidden></div>
+
+            <div id="cartaoBloqueado" class="bloqueado" hidden>
+                <h3>Este site não permite ser exibido aqui</h3>
+                <p>
+                    Alguns sites, como Google e YouTube, bloqueiam de propósito
+                    a exibição dentro de outro site ou app. Isso é uma proteção
+                    do próprio site e não pode ser contornada por um site comum.
+                    Para abrir qualquer site dentro do app, use a versão para
+                    computador (app.py), que tem um navegador de verdade.
+                </p>
+                <div class="acoes">
+                    <button id="btnTentar" class="secundario" type="button">
+                        Tentar mesmo assim
+                    </button>
+                </div>
+            </div>
+
+            <iframe
+                id="visualizador"
+                title="Página exibida dentro do app"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                referrerpolicy="no-referrer"
+            ></iframe>
+
+            <p class="dica">
+                Se a página ficar em branco, o site não permite ser exibido
+                dentro de outro app.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Dark Browser © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
